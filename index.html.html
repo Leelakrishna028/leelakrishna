@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leelakrishna Maram — Embedded Systems &amp; Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B1015;
+    --panel: #11181F;
+    --panel-line: #1E2A33;
+    --amber: #E8B34A;
+    --teal: #4FA89B;
+    --off-white: #EDE7DA;
+    --muted: #8B98A1;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--off-white);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--amber); color:#0B1015;}
+
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
+
+  /* circuit trace background */
+  .trace-bg{
+    position:fixed; inset:0; z-index:0; opacity:0.10; pointer-events:none;
+  }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(10px);
+    background:rgba(11,16,21,0.85);
+    border-bottom:1px solid var(--panel-line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; max-width:1080px; margin:0 auto;
+  }
+  .logo{
+    font-family:var(--mono); font-size:14px; letter-spacing:0.08em;
+    color:var(--amber);
+  }
+  .logo span{color:var(--muted);}
+  .navlinks{display:flex; gap:32px; font-family:var(--mono); font-size:13px; letter-spacing:0.04em;}
+  .navlinks a{color:var(--muted); transition:color .2s; position:relative;}
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--off-white);}
+  .navlinks a:focus-visible{outline:1px solid var(--amber); outline-offset:4px;}
+
+  /* HERO */
+  .hero{
+    position:relative; z-index:1;
+    padding:120px 32px 100px;
+    max-width:1080px; margin:0 auto;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:13px; color:var(--teal);
+    letter-spacing:0.12em; text-transform:uppercase;
+    display:flex; align-items:center; gap:10px; margin-bottom:28px;
+  }
+  .eyebrow::before{
+    content:''; width:8px; height:8px; border-radius:50%;
+    background:var(--teal); box-shadow:0 0 8px var(--teal);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.35;}}
+
+  h1{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(40px, 6vw, 76px);
+    line-height:1.05; letter-spacing:-0.02em;
+    max-width:920px;
+  }
+  h1 .accent{color:var(--amber);}
+
+  .hero-sub{
+    margin-top:28px; max-width:620px; font-size:17px; color:var(--muted);
+  }
+
+  .hero-meta{
+    margin-top:48px; display:flex; gap:40px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:13px;
+  }
+  .hero-meta div{color:var(--muted);}
+  .hero-meta strong{display:block; color:var(--off-white); font-size:15px; font-weight:500; margin-bottom:4px;}
+
+  .hero-cta{margin-top:48px; display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:13px 24px;
+    border:1px solid var(--amber); color:var(--amber);
+    transition: all .2s ease; letter-spacing:0.03em;
+  }
+  .btn:hover, .btn:focus-visible{background:var(--amber); color:#0B1015;}
+  .btn.ghost{border-color:var(--panel-line); color:var(--muted);}
+  .btn.ghost:hover{border-color:var(--muted); color:var(--off-white); background:transparent;}
+
+  /* LADDER DIVIDER - signature element */
+  .ladder{
+    position:relative; height:64px; max-width:1080px; margin:0 auto;
+    padding:0 32px;
+  }
+  .ladder svg{width:100%; height:100%; display:block;}
+
+  section{position:relative; z-index:1; padding:70px 32px;}
+  .section-inner{max-width:1080px; margin:0 auto;}
+
+  .sec-head{
+    display:flex; align-items:baseline; gap:16px; margin-bottom:48px;
+  }
+  .sec-num{font-family:var(--mono); color:var(--teal); font-size:13px;}
+  .sec-title{font-family:var(--display); font-size:clamp(26px,3vw,36px); font-weight:600;}
+  .sec-line{flex:1; height:1px; background:var(--panel-line);}
+
+  /* ABOUT */
+  .about-grid{
+    display:grid; grid-template-columns: 1.3fr 1fr; gap:56px;
+  }
+  .about-text p{color:var(--muted); margin-bottom:18px; font-size:15.5px;}
+  .about-text strong{color:var(--off-white); font-weight:500;}
+
+  .skill-panel{
+    background:var(--panel); border:1px solid var(--panel-line);
+    padding:28px;
+  }
+  .skill-panel h3{
+    font-family:var(--mono); font-size:12px; color:var(--teal);
+    letter-spacing:0.1em; text-transform:uppercase; margin-bottom:20px;
+  }
+  .skill-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:11px 0; border-bottom:1px solid var(--panel-line);
+    font-size:14.5px;
+  }
+  .skill-row:last-child{border-bottom:none;}
+  .skill-tag{
+    font-family:var(--mono); font-size:10.5px; color:var(--amber);
+    border:1px solid rgba(232,179,74,0.35); padding:2px 8px;
+  }
+
+  /* EXPERIENCE - ladder logic styled timeline */
+  .rung{
+    display:grid; grid-template-columns: 140px 1fr; gap:32px;
+    padding:32px 0; border-top:1px solid var(--panel-line);
+    position:relative;
+  }
+  .rung:last-child{border-bottom:1px solid var(--panel-line);}
+  .rung-date{font-family:var(--mono); font-size:13px; color:var(--muted); padding-top:2px;}
+  .rung-rail{position:relative;}
+  .rung-rail::before{
+    content:''; position:absolute; left:-18px; top:8px; width:9px; height:9px;
+    border-radius:50%; background:var(--bg); border:2px solid var(--amber);
+  }
+  .rung h4{font-family:var(--display); font-size:19px; font-weight:600; margin-bottom:6px;}
+  .rung .org{font-family:var(--mono); font-size:12.5px; color:var(--teal); margin-bottom:14px; display:block;}
+  .rung p{color:var(--muted); font-size:14.5px; max-width:640px;}
+  .rung ul{margin-top:12px; padding-left:18px; color:var(--muted); font-size:14.5px;}
+  .rung li{margin-bottom:6px;}
+
+  /* EDUCATION */
+  .edu-grid{display:grid; gap:1px; background:var(--panel-line); border:1px solid var(--panel-line);}
+  .edu-item{
+    background:var(--bg); padding:24px 28px;
+    display:grid; grid-template-columns: 1fr auto; gap:20px; align-items:center;
+  }
+  .edu-item h4{font-family:var(--display); font-size:17px; font-weight:600;}
+  .edu-item .deg{color:var(--muted); font-size:14px; margin-top:4px;}
+  .edu-item .yr{font-family:var(--mono); font-size:12.5px; color:var(--teal); white-space:nowrap;}
+
+  /* CONTACT */
+  .contact-panel{
+    background:var(--panel); border:1px solid var(--panel-line);
+    padding:56px; text-align:center;
+  }
+  .contact-panel h2{
+    font-family:var(--display); font-size:clamp(28px,4vw,44px); font-weight:700;
+    margin-bottom:18px;
+  }
+  .contact-panel p{color:var(--muted); max-width:480px; margin:0 auto 36px;}
+  .contact-links{display:flex; gap:18px; justify-content:center; flex-wrap:wrap;}
+
+  footer{
+    padding:32px; text-align:center; font-family:var(--mono);
+    font-size:12px; color:var(--muted); border-top:1px solid var(--panel-line);
+  }
+
+  @media (max-width:760px){
+    .about-grid{grid-template-columns:1fr;}
+    .rung{grid-template-columns:1fr; gap:8px;}
+    .rung-rail::before{display:none;}
+    nav{flex-direction:column; gap:12px; align-items:flex-start;}
+    .navlinks{gap:20px; flex-wrap:wrap;}
+    .contact-panel{padding:32px 20px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .eyebrow::before{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<svg class="trace-bg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <defs>
+    <pattern id="circuit" width="180" height="180" patternUnits="userSpaceOnUse">
+      <path d="M0 40 H60 V100 H180" stroke="#4FA89B" stroke-width="1" fill="none"/>
+      <path d="M20 0 V60 H140 V180" stroke="#E8B34A" stroke-width="1" fill="none"/>
+      <circle cx="60" cy="40" r="3" fill="#4FA89B"/>
+      <circle cx="140" cy="60" r="3" fill="#E8B34A"/>
+      <circle cx="60" cy="100" r="3" fill="#4FA89B"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#circuit)"/>
+</svg>
+
+<header>
+  <nav>
+    <div class="logo">LK<span>.MARAM</span></div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Status: Open to Opportunities</div>
+  <h1>Building the logic between <span class="accent">circuits</span> and <span class="accent">machines</span>.</h1>
+  <p class="hero-sub">Leelakrishna Maram — final-year ECE student focused on VLSI design and embedded systems, with hands-on experience in industrial automation, PLC programming, and robotics.</p>
+
+  <div class="hero-meta">
+    <div><strong>Karimnagar, Telangana</strong>Based in</div>
+    <div><strong>B.Tech ECE · 2027</strong>Graduating</div>
+    <div><strong>NIT Warangal</strong>Internship</div>
+  </div>
+
+  <div class="hero-cta">
+    <a class="btn" href="mailto:leelakr.01@gmail.com">Email Me</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/leelakrishnamaram" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+</section>
+
+<div class="ladder" aria-hidden="true">
+  <svg viewBox="0 0 1016 64" preserveAspectRatio="none">
+    <line x1="0" y1="6" x2="1016" y2="6" stroke="#1E2A33" stroke-width="2"/>
+    <line x1="0" y1="58" x2="1016" y2="58" stroke="#1E2A33" stroke-width="2"/>
+    <line x1="120" y1="6" x2="120" y2="58" stroke="#E8B34A" stroke-width="2"/>
+    <line x1="500" y1="6" x2="500" y2="58" stroke="#4FA89B" stroke-width="2"/>
+    <line x1="880" y1="6" x2="880" y2="58" stroke="#E8B34A" stroke-width="2"/>
+    <circle cx="120" cy="32" r="4" fill="#E8B34A"/>
+    <circle cx="500" cy="32" r="4" fill="#4FA89B"/>
+    <circle cx="880" cy="32" r="4" fill="#E8B34A"/>
+  </svg>
+</div>
+
+<section id="about">
+  <div class="section-inner">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">About</span>
+      <span class="sec-line"></span>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a final-year <strong>B.Tech student in Electronics and Communication Engineering</strong>, drawn to the space where digital logic meets physical machines — VLSI design, embedded systems, industrial automation, and robotics.</p>
+        <p>My foundation in <strong>digital electronics</strong> — combinational and sequential circuit design — feeds directly into my growing interest in <strong>Verilog HDL</strong> and semiconductor design methodologies. On the applied side, I've built real-time projects with <strong>Arduino, ESP32, and NodeMCU</strong>, writing Embedded C and Python to bring sensors and actuators to life.</p>
+        <p>Most recently, I completed a summer internship in <strong>Industrial Automation &amp; Mechatronics</strong> at the Centre of Excellence for Digital Manufacturing and Automation, NIT Warangal — working hands-on with Siemens S7-1200 PLCs, HMI development, and KUKA robot programming.</p>
+      </div>
+      <div class="skill-panel">
+        <h3>// Top Skills</h3>
+        <div class="skill-row"><span>Siemens TIA Portal</span><span class="skill-tag">PLC</span></div>
+        <div class="skill-row"><span>PLC Ladder Logic</span><span class="skill-tag">PLC</span></div>
+        <div class="skill-row"><span>S7-1200 / HMI</span><span class="skill-tag">PLC</span></div>
+        <div class="skill-row"><span>KUKA Robotics / Sim Pro</span><span class="skill-tag">ROBO</span></div>
+        <div class="skill-row"><span>Embedded C</span><span class="skill-tag">MCU</span></div>
+        <div class="skill-row"><span>Python</span><span class="skill-tag">SW</span></div>
+        <div class="skill-row"><span>Arduino · ESP32 · NodeMCU</span><span class="skill-tag">MCU</span></div>
+        <div class="skill-row"><span>Digital Logic Design</span><span class="skill-tag">VLSI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-inner">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">Experience</span>
+      <span class="sec-line"></span>
+    </div>
+
+    <div class="rung">
+      <div class="rung-date">Summer 2026</div>
+      <div class="rung-rail">
+        <h4>Industrial Automation &amp; Mechatronics Intern</h4>
+        <span class="org">Centre of Excellence for Digital Manufacturing and Automation, NIT Warangal</span>
+        <p>Hands-on internship covering PLC-based automation, robotics, and simulation across Industry 4.0 workflows.</p>
+        <ul>
+          <li>Programmed Siemens S7-1200 PLCs and built HMI interfaces using TIA Portal</li>
+          <li>Worked with Modular Automation Production Systems (MAPS) for line-level automation</li>
+          <li>Programmed and simulated KUKA industrial robots using KUKA.Sim Pro</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rung">
+      <div class="rung-date">Ongoing</div>
+      <div class="rung-rail">
+        <h4>Independent Embedded &amp; IoT Projects</h4>
+        <span class="org">Self-Directed</span>
+        <p>Real-time hardware projects integrating microcontrollers, sensors, and actuators.</p>
+        <ul>
+          <li>Built and programmed circuits on Arduino, ESP32, and NodeMCU platforms</li>
+          <li>Developed Embedded C and Python firmware for sensor-actuator integration</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-inner">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">Education</span>
+      <span class="sec-line"></span>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-item">
+        <div>
+          <h4>Sree Chaitanya College of Engineering</h4>
+          <div class="deg">B.Tech, Electronics and Communication Engineering</div>
+        </div>
+        <div class="yr">JUL 2024 — APR 2027</div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <h4>VMR Polytechnic, Rampur</h4>
+          <div class="deg">Diploma, Electronics and Communications Engineering</div>
+        </div>
+        <div class="yr">JUL 2021 — JUN 2024</div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <h4>Jupiter English Medium High School</h4>
+          <div class="deg">SSC</div>
+        </div>
+        <div class="yr">JUN 2020 — MAY 2021</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-panel">
+      <h2>Let's build something.</h2>
+      <p>Open to roles and collaborations in VLSI design, embedded systems, and industrial automation.</p>
+      <div class="contact-links">
+        <a class="btn" href="mailto:leelakr.01@gmail.com">leelakr.01@gmail.com</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/leelakrishnamaram" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Leelakrishna Maram — Karimnagar, Telangana, India</footer>
+
+</body>
+</html>
